@@ -1,0 +1,254 @@
+* {
+	/* line-height: 1.5em; */
+}
+html,body {
+	padding: 0px;
+	margin: 0px;
+}
+body {
+	font: 13pt Tahoma, Sans-serif, Arial, Verdana, Helvetica, Arial Unicode MS;
+	color: #e2ede8;
+	background-color: #08241b;
+}
+body#search {
+	background-color: #08241b;
+}
+body#quranBody {
+	background-color: #08241b;
+}
+body#transBody {
+	background-color: #08241b;
+}
+
+div.body {
+	padding-top: 40px;
+	padding-left: 2%;
+	padding-right: 2%;
+}
+
+td.searchBarTop {
+	height: 50px;
+	font-size: 0.9em;
+	font-family: Tahoma, Arial, Sans-serif;
+	border: 1px dashed #1c5243;
+	padding: 2px;
+	color: #e2ede8;
+}
+
+div.bodyBottom {
+	height: 40px;
+}
+
+div.headerBar, div.footerBar {
+	border: 1px solid #d4af37;
+	position: absolute;
+	left: 3px;
+	right: 3px;
+	padding: 4px;
+	background-color: #0b3327;
+	color: #fceecb;
+	font: 0.85em Tahoma, Sans-serif, Arial;
+	box-shadow: 0 4px 12px rgba(0,0,0,0.6);
+}
+
+div.headerBar {
+	top: 2px;
+}
+
+div.footerBar {
+	bottom: 2px;
+	padding: 0px;
+}
+
+html>body div.headerBar, html>body div.footerBar {
+	width: auto;
+	position: fixed;
+	left: 4px;
+	right: 4px;
+	border-radius: 6px;
+}
+
+html>body div.headerBar {
+	top: 4px;
+}
+
+html>body div.footerBar {
+	bottom: 4px;
+}
+
+div.headerBar input, div.headerBar button, div.footerBar input {
+	font: 0.85em Tahoma, Sans-serif, Arial;
+	background-color: #08241b;
+	color: #fceecb;
+	border: 1px solid #d4af37;
+	border-radius: 4px;
+	padding: 2px 6px;
+}
+
+div.reciterBar {
+	padding: 1px 10px;
+}
+
+.headerBar .focusedWord {
+	color: #d4af37;
+	font-size: 0.80em;
+}
+
+div.main {
+	vertical-align: top;
+	background-color: #0d3b2e;
+	border: 2px solid #1c5243;
+	padding: 12px;
+	line-height: 160%;
+	border-radius: 10px;
+	box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+div.searchBody {
+	padding: 0px 10px 0px 10px;
+	padding-top: 40px;
+}
+
+.searchBody table {
+	width: 100%;
+}
+
+#quranSection div.selectedAya {
+	padding-left: 6px;
+	padding-right: 6px;
+	margin: 3px 0px 3px 0;
+    text-decoration: none;
+    background-color: #1a5242;
+    border-radius: 4px;
+}
+
+#searchResultSection div.selectedAya {
+	border-bottom: 1px solid #d4af37;
+	border-top: 1px solid #d4af37;
+	padding-left: 3px;
+	padding-right: 3px;
+	background-color: #1a5242;
+}
+
+span.selectedSearchItemNum {
+	font-weight: bold;
+	color: #d4af37;
+}
+
+span.selectedAya {
+    background-color: #1a5242;
+    color: #fceecb;
+}
+
+div.aya {
+	padding-right: 10px;
+	padding-left: 10px;
+	margin: 3px 0 3px 0;
+}
+
+div.ayaSep {
+	border-bottom: 1px dashed #1c5243;
+}
+
+div.selectedAya {
+	border-right: 4px solid #d4af37;
+	border-left: 4px solid #d4af37;
+}
+
+div.selectedAya p.ayaSep {
+	border-bottom: 2px solid #d4af37;
+}
+
+.selectedAyaSign, a.selectedAyaSign:visited, a.selectedAyaSign:link {
+    color: #d4af37;
+    text-shadow: 0 0 4px rgba(212, 175, 55, 0.5);
+}
+
+table.customTrans {
+	width: 100%;
+}
+table.customTrans {
+#if($trans_showBorder.equals("true"))
+	border: 1px solid $trans_borderColor;
+	border-collapse: collapse;
+#end
+}
+
+table.customTrans td {
+#if($trans_showBorder.equals("true"))
+	border: 1px solid $trans_borderColor;
+#end
+}
+
+td.searchResult {
+	vertical-align: top;
+}
+div.searchResult {
+	border: 2px solid #1c5243;
+	background-color: #0d3b2e;
+	border-radius: 8px;
+}
+
+.searchResult div.item {
+	padding: 4px 10px;
+}
+
+.searchResult div.odd {
+	background-color: #0d3b2e;
+}
+
+.searchResult div.even {
+	background-color: #124738;
+}
+
+.searchResult span.highlight {
+	color: #d4af37;
+	font-weight: bold;
+	background-color: #1a5242;
+	border-radius: 2px;
+	padding: 0 2px;
+}
+
+.jsHighlight {
+	color: #e5c158;
+	font-weight: bold;
+	background-color: #1a5242;
+	border-radius: 2px;
+	padding: 0 2px;
+}
+.jsHighlightFocused {
+	color: #d4af37;
+	font-weight: bold;
+	background-color: #1a5242;
+	border: 1px solid #d4af37;
+	border-radius: 2px;
+	padding: 0 2px;
+}
+
+.searchResult a:link, .searchResult a:visited { 
+	color: #d4af37;
+	text-decoration: none;
+}
+
+.searchResult a:hover { 
+	color: #52c49c;
+}
+
+.queryDetail {
+	font: 0.85em Tahoma, Arial, Sans-serif;
+	border: 1px dashed #1c5243;
+	padding: 4px;
+	color: #e2ede8;
+}
+.queryDetail a:link, .queryDetail a:visited { 
+	color: #d4af37;
+	text-decoration: none;
+}
+
+.queryDetail a:hover { 
+	color: #e5c158;
+}
+
+.handCursor {
+	cursor: pointer;
+}

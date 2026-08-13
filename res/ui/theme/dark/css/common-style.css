@@ -1,0 +1,171 @@
+a:active, a:focus {
+   outline: none;
+   ie-dummy: expression(this.hideFocus=true);
+}
+
+.def {
+	font-family: Garamond, Georgia, Serif;
+}
+
+.def:lang(ar),.def:lang(fa) { /* CSS 3 Selector */
+	font-family: Nazli, Roya, Scheherazade;
+}
+
+.quran, .quran td {
+#set($qBold = "")
+#set($qItalic = "")
+#if ($quran_fontBold.equals("true"))
+	#set($qBold = "bold")
+#end
+#if ($quran_fontItalic.equals("true"))
+	#set($qItalic = "italic")
+#end
+	font: $qBold $qItalic ${quran_fontSize}pt ${quran_fontName}, Badr, Nazanin, Tahoma, Nazli, Koodak, Times, Verdana, Helvetica, Arial, Sans-serif;
+	color: #f4f6fc;
+}
+
+.trans, .trans td {
+#set($tBold = "")
+#set($tItalic = "")
+#if ($trans_fontBold.equals("true"))
+	#set($tBold = "bold")
+#end
+#if ($trans_fontItalic.equals("true"))
+	#set($tItalic = "italic")
+#end
+	font: $tBold $tItalic ${trans_fontSize}pt ${trans_fontName}, Tahoma, Arial, Times, Verdana, Helvetica;
+	color: #cad3f5;
+}
+body[dir=rtl] .trans, body[dir=rtl] .trans td {
+    font-family: Tahoma, Arial, Times, Verdana, Helvetica;
+}
+
+.quran .suraAyaNum {
+#set($fontSize = $UTILS.round($UTILS.mul($UTILS.toInteger($quran_fontSize),"0.65")))
+#if(!$quran_showSuraAyaSign.equals("true"))
+	display: none;
+#end
+	font-size: ${fontSize}pt;
+	color: #80a0ff;
+}
+
+.trans .suraAyaNum {
+#if(!$trans_showSuraAyaSign.equals("true"))
+	display: none;
+#end
+#set($fontSize = $UTILS.round($UTILS.mul($UTILS.toInteger($trans_fontSize),"0.65")))
+	font-size: ${fontSize}pt;
+	color: #80a0ff;
+}
+
+div.bodyTop {
+    margin: 5px;
+}
+
+.suraName {
+	font-weight: bold;
+	padding-top: 7px;
+	font-size: 12.5pt;
+	height: 40px;
+	color: #c6d0f0;
+	border-bottom: 2px solid #363a4f;
+	border-top: 2px solid #363a4f;
+	background-color: #24273a;
+	text-align: center;
+	border-radius: 6px;
+}
+body[dir=ltr] .suraName {
+   font-family: serif;
+}
+
+.bismillah {
+	text-align: center;
+	color: #7dc4e4;
+	padding: 10px 0;
+	font-size: 1.2em;
+}
+
+.printWatermark {
+	display: none;
+}
+
+#quranSection div.quran {
+	width: 100%;
+}
+
+span.sajda#recommended {
+	font-family: serif;
+	color: #f5a97f;
+}
+
+span.sajda#mandatory {
+	font-family: serif;
+	color: #ed8796;
+}
+
+span.juzSign {
+	font-family: serif;
+	color: #7dc4e4;
+}
+
+.waqfSign {
+	font-family: ${quran_fontName}, Sans-serif, Times New Roman; 
+	color: #f5a97f;
+}
+
+a.ayaSign, a.ayaSign:visited, a.ayaSign:link {
+	border-width: 0;
+    color: #80a0ff;
+    text-decoration: none;
+}
+
+.quran span.hizbSign {
+#set($fontSize = $UTILS.round($UTILS.mul($UTILS.toInteger($quran_fontSize),"0.8")))
+	font: ${fontSize}pt serif;
+	font-weight: bold;
+	font-family: serif;
+	color: #8bd5ca;
+}
+
+.trans span.hizbSign {
+#set($fontSize = $UTILS.round($UTILS.mul($UTILS.toInteger($trans_fontSize),"0.8")))
+	font: ${fontSize}pt serif;
+	font-weight: bold;
+	color: #8bd5ca;
+}
+
+#custom.trans {
+	padding: 3px 0px;
+}
+
+td .ayaSep {
+	margin: 0 5px 0 0;
+	border-top: 1px solid #363a4f;
+}
+
+.commentHandle {
+    font-weight: bold;
+    background-color: #2a2e45;
+    color: #f5a97f;
+    cursor: pointer;
+}
+.commentText {
+    color: #a6da95;
+}
+
+/* tipsy */
+.tipsy { font-size: 10px; position: absolute; padding: 5px; z-index: 100000; }
+  .tipsy-inner { background-color: #1e2030; color: #cad3f5; border: 1px solid #363a4f; max-width: 200px; padding: 5px 8px 4px 8px; text-align: center; border-radius: 4px; }
+  .tipsy-arrow { position: absolute; width: 0; height: 0; line-height: 0; border: 5px dashed #1e2030; }
+  .tipsy-arrow-n { border-bottom-color: #1e2030; }
+  .tipsy-arrow-s { border-top-color: #1e2030; }
+  .tipsy-arrow-e { border-left-color: #1e2030; }
+  .tipsy-arrow-w { border-right-color: #1e2030; }
+  .tipsy-n .tipsy-arrow { top: 0px; left: 50%; margin-left: -5px; border-bottom-style: solid; border-top: none; border-left-color: transparent; border-right-color: transparent; }
+  .tipsy-nw .tipsy-arrow { top: 0; left: 10px; border-bottom-style: solid; border-top: none; border-left-color: transparent; border-right-color: transparent;}
+  .tipsy-ne .tipsy-arrow { top: 0; right: 10px; border-bottom-style: solid; border-top: none; border-left-color: transparent; border-right-color: transparent;}
+  .tipsy-s .tipsy-arrow { bottom: 0; left: 50%; margin-left: -5px; border-top-style: solid; border-bottom: none; border-left-color: transparent; border-right-color: transparent; }
+  .tipsy-sw .tipsy-arrow { bottom: 0; left: 10px; border-top-style: solid; border-bottom: none; border-left-color: transparent; border-right-color: transparent; }
+  .tipsy-se .tipsy-arrow { bottom: 0; right: 10px; border-top-style: solid; border-bottom: none; border-left-color: transparent; border-right-color: transparent; }
+  .tipsy-e .tipsy-arrow { right: 0; top: 50%; margin-top: -5px; border-left-style: solid; border-right: none; border-top-color: transparent; border-bottom-color: transparent; }
+  .tipsy-w .tipsy-arrow { left: 0; top: 50%; margin-top: -5px; border-right-style: solid; border-left: none; border-top-color: transparent; border-bottom-color: transparent; }
