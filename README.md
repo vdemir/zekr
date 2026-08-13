@@ -1,4 +1,5 @@
 # zekr
+* Online audio was not playing is fixed in this version  and dark and emerald theme is added
 * OVERVIEW
 
 Zekr is an Open Source Qur'an study project. This project is planned to be a
