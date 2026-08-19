@@ -21,10 +21,12 @@ body {
 }
 body#search {
 	background: $quran_bgColor url('${APP_PATH}res/image/zekr-bg.png') no-repeat fixed center;
+	background-size: 100% 100%;
 }
 body#quranBody {
 #if($quran_hasBG.equals("true"))
 	background: $quran_bgColor url('${APP_PATH}res/image/zekr-bg.png') no-repeat fixed center;
+	background-size: 100% 100%;
 #else
 	background-color: $quran_bgColor;
 #end
@@ -33,6 +35,7 @@ body#quranBody {
 body#transBody {
 #if($trans_hasBG.equals("true"))
 	background: $trans_bgColor url('${APP_PATH}res/image/zekr-bg.png') no-repeat fixed center;
+	background-size: 100% 100%;
 #else
 	background-color: $trans_bgColor;
 #end
