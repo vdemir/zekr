@@ -1226,6 +1226,13 @@ public class ApplicationConfig implements ConfigNaming {
       logger.info("Set current theme to " + themeId);
       theme.setCurrent(theme.get(themeId));
       props.setProperty("theme.default", themeId);
+      if (runtime != null) {
+         try {
+            runtime.recreateViewCache();
+         } catch (Exception e) {
+            logger.error("Failed to recreate view cache after theme change to " + themeId, e);
+         }
+      }
    }
 
    public void setCurrentTranslation(String transId) throws TranslationException {

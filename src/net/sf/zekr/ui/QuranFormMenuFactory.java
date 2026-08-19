@@ -1004,7 +1004,24 @@ public class QuranFormMenuFactory {
             ZipUtils.extract(file2Import, destDir);
 
             String themeId = FilenameUtils.getBaseName(file2Import.getName());
+            if (themeId.toLowerCase().endsWith(".theme")) {
+               themeId = themeId.substring(0, themeId.length() - 6);
+            }
             File origTheme = new File(destDir + "/" + themeId + "/" + ApplicationPath.THEME_DESC);
+            if (!origTheme.exists()) {
+               File lowerTheme = new File(destDir + "/" + themeId.toLowerCase() + "/" + ApplicationPath.THEME_DESC);
+               if (lowerTheme.exists()) {
+                  origTheme = lowerTheme;
+                  themeId = themeId.toLowerCase();
+               } else {
+                  String origBaseName = FilenameUtils.getBaseName(file2Import.getName());
+                  File altTheme = new File(destDir + "/" + origBaseName + "/" + ApplicationPath.THEME_DESC);
+                  if (altTheme.exists()) {
+                     origTheme = altTheme;
+                     themeId = origBaseName;
+                  }
+               }
+            }
             logger.debug("Copy customizable theme properties " + origTheme.getName() + " to " + Naming.getThemePropsDir());
             FileUtils.copyFile(origTheme, new File(Naming.getThemePropsDir() + "/" + themeId + ".properties"));
             logger.debug("Importing theme done successfully.");

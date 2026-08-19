@@ -42,26 +42,23 @@ public class ThemeTemplate extends BaseViewTemplate {
 		for (int i = 0; i < cssFileNames.length; i++) {
 			File destFile = new File(Naming.getViewCacheDir() + "/" + cssFileNames[i]);
 
-			// create destination CSS file if it doesn't exist
-			if (!destFile.exists() || destFile.length() == 0) {
-				logger.debug("Theme CSS doesn't exist, will create it: " + cssFileNames[i]);
-				File srcFile = new File(themeData.getPath() + "/" + resource.getString("theme.cssDir") + "/"
-						+ cssFileNames[i]);
-				if (config.getTranslation().getDefault() != null) {
-					themeData.process(config.getTranslation().getDefault().locale.getLanguage());
-				} else {
-					themeData.process("en");
-				}
-				engine.putAll(themeData.processedProps);
+			logger.debug("Theme CSS transform: " + cssFileNames[i]);
+			File srcFile = new File(themeData.getPath() + "/" + resource.getString("theme.cssDir") + "/"
+					+ cssFileNames[i]);
+			if (config.getTranslation().getDefault() != null) {
+				themeData.process(config.getTranslation().getDefault().locale.getLanguage());
+			} else {
+				themeData.process("en");
+			}
+			engine.putAll(themeData.processedProps);
 
-				try {
-					OutputStreamWriter osw = new OutputStreamWriter(new FileOutputStream(destFile));
-					retStr = engine.getUpdated(srcFile.getPath());
-					osw.write(retStr);
-					IOUtils.closeQuietly(osw);
-				} catch (Exception e) {
-					Logger.getLogger(this.getClass()).log(e);
-				}
+			try {
+				OutputStreamWriter osw = new OutputStreamWriter(new FileOutputStream(destFile));
+				retStr = engine.getUpdated(srcFile.getPath());
+				osw.write(retStr);
+				IOUtils.closeQuietly(osw);
+			} catch (Exception e) {
+				Logger.getLogger(this.getClass()).log(e);
 			}
 		}
 		return retStr;
